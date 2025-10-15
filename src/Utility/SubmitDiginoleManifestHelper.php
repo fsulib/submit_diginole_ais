@@ -86,6 +86,7 @@ use Drupal\webform\Entity\WebformSubmission;
       "html" => "islandora:binaryObjectCModel",
       "jar" => "islandora:binaryObjectCModel",
       "odf" => "islandora:binaryObjectCModel",
+      "odp" => "islandora:binaryObjectCModel",
       "pict" => "islandora:binaryObjectCModel",
       "ppt" => "islandora:binaryObjectCModel",
       "pptx" => "islandora:binaryObjectCModel",
