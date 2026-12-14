@@ -142,22 +142,22 @@ final class SubmitDiginoleAisCommands extends DrushCommands {
         $manifest_template = \Drupal::service('submit_diginole_ais.manifest_service')->getManifestTemplate();
         $manifest_data = \Drupal::service('submit_diginole_ais.manifest_service')->getManifestContents($submission);
         $manifest_filename = \Drupal::service('submit_diginole_ais.manifest_service')->getmanifestfilename();
-        $rendered_manifest = \drupal::service('twig')->render('modules/custom/submit_diginole_ais/templates/' . $manifest_template, ['manifest' => $manifest_data]);
-        $manifest_file_result = \drupal::service('submit_diginole_ais.file_service')->writecontenttofile($rendered_manifest, $destination_folder, $manifest_filename);
+        $rendered_manifest = \Drupal::service('twig')->render('modules/custom/submit_diginole_ais/templates/' . $manifest_template, ['manifest' => $manifest_data]);
+        $manifest_file_result = \Drupal::service('submit_diginole_ais.file_service')->writecontenttofile($rendered_manifest, $destination_folder, $manifest_filename);
         if (empty($manifest_file_result)) {
           $message = 'saved file ' . $manifest_filename;
-          \drupal::service('logger.factory')->get('ais_submissions')->info(dt($message));
-          \drupal::messenger()->addmessage($message);
+          \Drupal::service('logger.factory')->get('ais_submissions')->info(dt($message));
+          \Drupal::messenger()->addmessage($message);
         }
         else {
           $message = 'unable to save file ' . $manifest_filename;
-          \drupal::service('logger.factory')->get('ais_submissions')->error(dt($message));
-          \drupal::messenger()->adderror($message);
+          \Drupal::service('logger.factory')->get('ais_submissions')->error(dt($message));
+          \Drupal::messenger()->adderror($message);
         }
-        \drupal::messenger()->addmessage('packaging ' . $iid);
+        \Drupal::messenger()->addmessage('packaging ' . $iid);
         shell_exec("cd /tmp/ais_submissions/{$iid}; zip /tmp/ais_packages/{$iid}.zip *");
         shell_exec('rm -rf /tmp/ais_submissions');
-        \drupal::messenger()->addmessage("creation of {$iid}.zip ais package complete.");
+        \Drupal::messenger()->addmessage("creation of {$iid}.zip ais package complete.");
       }
     }
     $run_stats['end'] = time();
@@ -207,16 +207,16 @@ final class SubmitDiginoleAisCommands extends DrushCommands {
       $run_stats_msg .= "no packaged submissions.<br>";
     }
     $run_stats_msg .= "<br>";
-    \drupal::messenger()->addmessage($run_stats_msg);
-    \drupal::logger('submit_diginole_ais_processing_log')->info($run_stats_msg);
+    \Drupal::messenger()->addmessage($run_stats_msg);
+    \Drupal::logger('submit_diginole_ais_processing_log')->info($run_stats_msg);
   }
 
   /**
    * ais_purge
    */
-  #[cli\command(name: 'submit_diginole_ais:purge_submissions', aliases: ['ais_purge'])]
-  #[cli\argument(name: 'webform_id', description: 'string id of the webform to purge from')]
-  #[cli\option(name: 'dryrun', description: 'run in dryrun mode where nothing is actually purged')]
+  #[cli\Command(name: 'submit_diginole_ais:purge_submissions', aliases: ['ais_purge'])]
+  #[cli\Argument(name: 'webform_id', description: 'string id of the webform to purge from')]
+  #[cli\Option(name: 'dryrun', description: 'run in dryrun mode where nothing is actually purged')]
   public function purge($webform_id, $options = ['dryrun' => false]) {
     $webformchoices = ["honors_thesis_submission","research_repository_submission","university_records_submission"];
     if (!in_array($webform_id, $webformchoices)) {

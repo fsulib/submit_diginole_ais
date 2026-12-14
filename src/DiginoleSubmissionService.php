@@ -91,12 +91,12 @@ class DiginoleSubmissionService {
   public function get3dAdditionalUploads(WebformSubmission $submission) {
     $additional = [];
     $submission_data = $submission->getData();
-    if (array_key_exists('material_s_upload')) {
+    if (array_key_exists('material_s_upload', $submission_data)) {
       if (!empty($submission_data['material_s_upload'])) {
         $additional[] = $submission_data['material_s_upload'][0];
       }
     }
-    if (array_key_exists('texture_upload')) {
+    if (array_key_exists('texture_upload', $submission_data)) {
       if (!empty($submission_data['texture_upload'])) {
         $additional[] = $submission_data['texture_upload'][0];
       }
